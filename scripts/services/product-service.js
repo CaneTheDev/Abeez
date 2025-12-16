@@ -14,6 +14,21 @@ class ProductService {
     return this.products.find(product => product.product_id === parseInt(id));
   }
 
+  // Get product by slug
+  getProductBySlug(slug) {
+    return this.products.find(product => product.slug === slug);
+  }
+
+  // Get product by ID or slug
+  getProduct(identifier) {
+    // Try by ID first
+    const byId = this.getProductById(identifier);
+    if (byId) return byId;
+    
+    // Try by slug
+    return this.getProductBySlug(identifier);
+  }
+
   // Get products by category
   getProductsByCategory(category) {
     return this.products.filter(product => 
@@ -60,6 +75,22 @@ class ProductService {
   // Format product price
   formatPrice(price) {
     return `${APP_CONFIG.store.currency}${parseFloat(price).toLocaleString('en-NG')}`;
+  }
+
+  // Generate SEO-friendly product URL
+  getProductUrl(product) {
+    if (!product) return 'shop.html';
+    
+    // Create URL with both ID and slug for best compatibility and SEO
+    return `item.html?id=${product.product_id}&name=${product.slug}`;
+  }
+
+  // Generate slug from product name (utility function)
+  generateSlug(name) {
+    return name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')  // Replace non-alphanumeric with hyphens
+      .replace(/^-+|-+$/g, '');      // Remove leading/trailing hyphens
   }
 }
 

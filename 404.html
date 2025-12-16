@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Abeez Ventures</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/styles.css">
+    <style>
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #000;
+            margin: 0;
+            line-height: 1;
+        }
+        
+        .error-message {
+            font-size: 24px;
+            color: #555;
+            margin: 20px 0;
+        }
+        
+        .error-description {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+        
+        .error-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .error-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .error-btn-primary {
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #000;
+        }
+        
+        .error-btn-primary:hover {
+            background-color: #333;
+            border-color: #333;
+        }
+        
+        .error-btn-secondary {
+            background-color: #fff;
+            color: #000;
+            border: 2px solid #000;
+        }
+        
+        .error-btn-secondary:hover {
+            background-color: #f5f5f5;
+        }
+        
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 80px;
+            }
+            
+            .error-message {
+                font-size: 20px;
+            }
+            
+            .error-description {
+                font-size: 14px;
+            }
+            
+            .error-actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .error-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header-top">
+        <button id="menu-button" class="menu-button" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="logo">
+            <h2><span class="big-letter">𝓐</span>beez</h2>
+        </div>
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="./">Home</a></li>
+                <li><a href="./shop.html">Shop</a></li>
+                <li><a href="./contactUs.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <div class="cart-actions">
+                <a href="cart.html" id="cart-button" aria-label="View cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="bag-icon" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                    </svg>
+                    <span class="cart-badge" aria-label="Items in cart">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Error Content -->
+<main role="main">
+    <div class="error-container">
+        <h1 class="error-code">404</h1>
+        <p class="error-message">Page Not Found</p>
+        <p class="error-description">
+            Sorry, the page you're looking for doesn't exist or has been moved. 
+            Let's get you back on track.
+        </p>
+        <div class="error-actions">
+            <a href="./" class="error-btn error-btn-primary">
+                <i class="fas fa-home"></i>
+                Go to Homepage
+            </a>
+            <a href="./shop.html" class="error-btn error-btn-secondary">
+                <i class="fas fa-shopping-bag"></i>
+                Browse Products
+            </a>
+        </div>
+    </div>
+</main>
+
+<script src="config/app-config.js"></script>
+<script src="scripts/utils/ui-helpers.js"></script>
+<script>
+    // Update cart count on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        const cartBadge = document.querySelector('.cart-badge');
+        if (cartBadge) {
+            const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+            const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+        }
+        
+        // Setup mobile menu toggle
+        const menuButton = document.getElementById('menu-button');
+        if (menuButton) {
+            menuButton.addEventListener('click', UIHelpers.toggleMobileMenu);
+        }
+    });
+</script>
+</body>
+</html>

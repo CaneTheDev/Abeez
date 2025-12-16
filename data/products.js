@@ -2,6 +2,7 @@
 const PRODUCTS_DATA = [
   {
     product_id: 1,
+    slug: 'luxury-bedspread-royal-blue',
     name: 'Luxury Bedspread - Royal Blue',
     description: 'Premium quality bedspread with elegant royal blue design. Made from high-quality materials for ultimate comfort and durability. Perfect for adding a touch of luxury to your bedroom.',
     price: 45000,
@@ -14,6 +15,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 2,
+    slug: 'classic-bedspread-cream',
     name: 'Classic Bedspread - Cream',
     description: 'Timeless cream-colored bedspread that complements any bedroom decor. Soft, breathable fabric ensures a comfortable night\'s sleep.',
     price: 38000,
@@ -26,6 +28,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 3,
+    slug: 'modern-bedspread-grey',
     name: 'Modern Bedspread - Grey',
     description: 'Contemporary grey bedspread with minimalist design. Perfect for modern bedroom aesthetics. Easy to maintain and long-lasting.',
     price: 42000,
@@ -38,6 +41,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 4,
+    slug: 'elegant-bedspread-white',
     name: 'Elegant Bedspread - White',
     description: 'Pure white bedspread that brings elegance and freshness to your bedroom. Made with premium cotton blend for superior comfort.',
     price: 40000,
@@ -50,6 +54,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 5,
+    slug: 'cozy-bedspread-burgundy',
     name: 'Cozy Bedspread - Burgundy',
     description: 'Rich burgundy bedspread that adds warmth and sophistication to your bedroom. Perfect for creating a cozy atmosphere.',
     price: 43000,
@@ -62,6 +67,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 6,
+    slug: 'premium-bedspread-teal',
     name: 'Premium Bedspread - Teal',
     description: 'Stunning teal bedspread with luxurious texture. Brings a pop of color while maintaining elegance and comfort.',
     price: 46000,
@@ -74,6 +80,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 7,
+    slug: 'deluxe-bedspread-sage-green',
     name: 'Deluxe Bedspread - Sage Green',
     description: 'Calming sage green bedspread perfect for creating a serene bedroom environment. High-quality fabric with excellent durability.',
     price: 44000,
@@ -86,6 +93,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 8,
+    slug: 'designer-bedspread-charcoal',
     name: 'Designer Bedspread - Charcoal',
     description: 'Sophisticated charcoal bedspread with designer finish. Perfect for those who appreciate fine quality and style.',
     price: 48000,
@@ -98,6 +106,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 9,
+    slug: 'comfort-bedspread-lavender',
     name: 'Comfort Bedspread - Lavender',
     description: 'Soothing lavender bedspread that promotes relaxation. Soft to touch and easy to care for.',
     price: 41000,
@@ -110,6 +119,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 10,
+    slug: 'luxury-bedspread-champagne',
     name: 'Luxury Bedspread - Champagne',
     description: 'Elegant champagne-colored bedspread that exudes luxury. Perfect for creating a sophisticated bedroom ambiance.',
     price: 47000,
@@ -122,6 +132,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 11,
+    slug: 'premium-pillowcase-set-white',
     name: 'Premium Pillowcase Set - White',
     description: 'Set of 2 premium white pillowcases with elegant design. Soft, breathable fabric ensures a comfortable sleep. Easy to wash and maintain.',
     price: 12000,
@@ -134,6 +145,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 12,
+    slug: 'luxury-silk-pillowcase-set-champagne',
     name: 'Luxury Silk Pillowcase Set - Champagne',
     description: 'Set of 2 luxurious silk pillowcases in champagne. Gentle on skin and hair, reduces wrinkles and frizz. Premium quality silk.',
     price: 18000,
@@ -146,6 +158,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 20,
+    slug: 'cotton-pillowcase-set-sage-green',
     name: 'Cotton Pillowcase Set - Sage Green',
     description: 'Set of 2 soft cotton pillowcases in calming sage green. High thread count for superior comfort. Perfect for a serene bedroom.',
     price: 11000,
@@ -158,6 +171,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 21,
+    slug: 'designer-pillowcase-set-geometric-pattern',
     name: 'Designer Pillowcase Set - Geometric Pattern',
     description: 'Set of 2 designer pillowcases with modern geometric pattern. Adds style to your bedroom while providing comfort. Premium fabric.',
     price: 14000,
@@ -170,6 +184,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 22,
+    slug: 'minimalist-pillowcase-set-black-white',
     name: 'Minimalist Pillowcase Set - Black & White',
     description: 'Set of 2 minimalist pillowcases in classic black and white. Modern design that complements any bedroom decor. Easy care fabric.',
     price: 13000,
@@ -182,6 +197,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 23,
+    slug: 'soft-linen-pillowcase-set-blush',
     name: 'Soft Linen Pillowcase Set - Blush',
     description: 'Set of 2 soft linen pillowcases in delicate blush pink. Natural, breathable fabric for year-round comfort. Elegant and durable.',
     price: 15000,
@@ -194,6 +210,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 24,
+    slug: 'textured-pillowcase-set-teal',
     name: 'Textured Pillowcase Set - Teal',
     description: 'Set of 2 textured pillowcases in rich teal. Adds depth and interest to your bedding. Soft, comfortable, and stylish.',
     price: 13500,
@@ -206,6 +223,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 25,
+    slug: 'decorative-pillowcase-set-floral',
     name: 'Decorative Pillowcase Set - Floral',
     description: 'Set of 2 decorative pillowcases with beautiful floral design. Adds a touch of elegance to your bedroom. Premium quality fabric.',
     price: 14500,
@@ -218,6 +236,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 26,
+    slug: 'satin-pillowcase-set-lavender',
     name: 'Satin Pillowcase Set - Lavender',
     description: 'Set of 2 smooth satin pillowcases in soothing lavender. Gentle on hair and skin, helps reduce sleep creases. Luxurious feel.',
     price: 16000,
@@ -230,6 +249,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 27,
+    slug: 'organic-cotton-pillowcase-set-natural',
     name: 'Organic Cotton Pillowcase Set - Natural',
     description: 'Set of 2 organic cotton pillowcases in natural beige. Eco-friendly and hypoallergenic. Perfect for sensitive skin. Sustainable choice.',
     price: 17000,
@@ -242,6 +262,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 13,
+    slug: 'cozy-knit-blanket-cream',
     name: 'Cozy Knit Blanket - Cream',
     description: 'Luxuriously soft knit blanket in cream. Perfect for snuggling on the couch or adding warmth to your bed. Premium quality materials ensure lasting comfort.',
     price: 32000,
@@ -254,6 +275,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 14,
+    slug: 'chunky-knit-blanket-beige',
     name: 'Chunky Knit Blanket - Beige',
     description: 'Handcrafted chunky knit blanket in warm beige tones. Ultra-soft and cozy, perfect for cold evenings. Makes a beautiful decorative piece.',
     price: 38000,
@@ -266,6 +288,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 15,
+    slug: 'premium-weighted-blanket-navy',
     name: 'Premium Weighted Blanket - Navy',
     description: 'Therapeutic weighted blanket in deep navy blue. Promotes better sleep and relaxation. High-quality construction with even weight distribution.',
     price: 45000,
@@ -278,6 +301,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 16,
+    slug: 'soft-fleece-blanket-grey',
     name: 'Soft Fleece Blanket - Grey',
     description: 'Ultra-soft fleece blanket in elegant grey. Lightweight yet warm, perfect for year-round use. Easy to care for and maintain.',
     price: 28000,
@@ -290,6 +314,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 17,
+    slug: 'textured-throw-blanket-mustard',
     name: 'Textured Throw Blanket - Mustard',
     description: 'Stylish textured throw blanket in vibrant mustard yellow. Adds a pop of color to any room while providing cozy warmth.',
     price: 30000,
@@ -302,6 +327,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 18,
+    slug: 'plush-blanket-blush-pink',
     name: 'Plush Blanket - Blush Pink',
     description: 'Incredibly soft plush blanket in delicate blush pink. Perfect for adding a touch of elegance and comfort to your bedroom.',
     price: 33000,
@@ -314,6 +340,7 @@ const PRODUCTS_DATA = [
   },
   {
     product_id: 19,
+    slug: 'waffle-weave-blanket-white',
     name: 'Waffle Weave Blanket - White',
     description: 'Classic waffle weave blanket in crisp white. Breathable and lightweight, perfect for layering or solo use. Timeless design.',
     price: 29000,

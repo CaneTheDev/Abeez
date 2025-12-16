@@ -12,6 +12,8 @@ const UIHelpers = {
     const notification = document.createElement('div');
     notification.textContent = message;
     notification.classList.add('notification');
+    notification.setAttribute('role', 'alert');
+    notification.setAttribute('aria-live', 'polite');
     notificationContainer.appendChild(notification);
 
     // Fade-out effect
@@ -19,6 +21,30 @@ const UIHelpers = {
       notification.classList.add('fade-out');
       setTimeout(() => notification.remove(), APP_CONFIG.ui.notificationFadeOut);
     }, duration);
+  },
+
+  // Show loading state
+  showLoading(containerId = 'product-list') {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    container.innerHTML = `
+      <div class="loading-container" role="status" aria-live="polite">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p class="loading-text">Loading products...</p>
+      </div>
+    `;
+  },
+
+  // Hide loading state
+  hideLoading(containerId = 'product-list') {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    const loadingContainer = container.querySelector('.loading-container');
+    if (loadingContainer) {
+      loadingContainer.remove();
+    }
   },
 
   // Format currency
@@ -36,40 +62,47 @@ const UIHelpers = {
 
     return `
       <div class="product-item-image">
-        ${isOutOfStock ? '<div class="out-of-stock-badge">Out of Stock</div>' : ''}
+        ${isOutOfStock ? '<div class="out-of-stock-badge" aria-label="Out of stock">Out of Stock</div>' : ''}
         <img src="${thumbnailUrl}" 
              data-full-src="${fullUrl}"
-             alt="${product.name}" 
+             alt="${this.escapeHtml(product.name)}" 
              loading="lazy"
              decoding="async"
-             onerror="this.src=this.dataset.fullSrc">
+             onerror="this.src=this.dataset.fullSrc || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\'%3E%3Crect fill=\'%23f0f0f0\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%23999\' font-family=\'sans-serif\' font-size=\'14\'%3EImage unavailable%3C/text%3E%3C/svg%3E'">
       </div>
       <div class="product-item-info">
-        <h2>${product.name}</h2>
-        <div class="product-item-price">${productService.formatPrice(product.price)}</div>
-        <div class="add-item-to-cart-button ${isOutOfStock ? 'disabled' : ''}" 
-             ${isOutOfStock ? 'disabled' : `onclick="handleAddToCart(${product.product_id})"`}>
-          ${isOutOfStock ? 'Unavailable' : 'Add to Cart'}
-        </div>
+        <h2>${this.escapeHtml(product.name)}</h2>
+        <button class="add-item-to-cart-button ${isOutOfStock ? 'disabled' : ''}" 
+             ${isOutOfStock ? 'disabled aria-disabled="true"' : `onclick="handleAddToCart(${product.product_id})" aria-label="Add ${this.escapeHtml(product.name)} to cart"`}>
+          ${isOutOfStock ? 'Unavailable' : 'Add to Selection'}
+        </button>
       </div>
     `;
   },
 
+  // Escape HTML to prevent XSS
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  },
+
+  // Handle errors gracefully
+  handleError(error, userMessage = 'Something went wrong. Please try again.') {
+    console.error('Error:', error);
+    this.showNotification(userMessage, 3000);
+  },
+
   // Navigate to item details
   navigateToItemDetails(product) {
-    const itemDetails = {
-      id: product.product_id,
-      name: product.name,
-      description: product.description,
-      price: product.price,
-      size: product.size,
-      mainImageUrl: product.mainImageUrl,
-      auxiliaryImages: product.auxiliaryImages,
-      availability: product.availability
-    };
-    
-    localStorage.setItem(APP_CONFIG.storage.itemDetails, JSON.stringify(itemDetails));
-    window.location.href = 'item.html';
+    // Use SEO-friendly URL with both ID and slug
+    window.location.href = productService.getProductUrl(product);
+  },
+  
+  // Get URL parameter
+  getUrlParameter(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
   },
 
   // Preload full quality image on hover (optional performance enhancement)
@@ -90,8 +123,33 @@ const UIHelpers = {
   // Toggle mobile menu
   toggleMobileMenu() {
     const navbar = document.querySelector('.navbar');
+    const body = document.body;
+    
     if (navbar) {
       navbar.classList.toggle('active');
+      
+      // Toggle body scroll
+      if (navbar.classList.contains('active')) {
+        body.style.overflow = 'hidden';
+        
+        // Create overlay if it doesn't exist
+        if (!document.querySelector('.mobile-menu-overlay')) {
+          const overlay = document.createElement('div');
+          overlay.classList.add('mobile-menu-overlay', 'active');
+          overlay.addEventListener('click', () => {
+            UIHelpers.toggleMobileMenu();
+          });
+          body.appendChild(overlay);
+        }
+      } else {
+        body.style.overflow = '';
+        
+        // Remove overlay
+        const overlay = document.querySelector('.mobile-menu-overlay');
+        if (overlay) {
+          overlay.remove();
+        }
+      }
     }
   }
 };

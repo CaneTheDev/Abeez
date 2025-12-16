@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Abeez Ventures</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/search.css">
+    <style>
+        .contact-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .contact-container h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #000;
+        }
+        
+        .contact-container p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .contact-method {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            width: 250px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+        
+        .contact-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-method i {
+            font-size: 3rem;
+            color: #000;
+            margin-bottom: 20px;
+        }
+        
+        .contact-method h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        
+        .contact-method p {
+            color: #555;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            margin: 0;
+        }
+        
+        .contact-method:hover p {
+            color: #000;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-container {
+                padding: 30px 15px;
+            }
+            
+            .contact-container h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-container p {
+                font-size: 1rem;
+            }
+            
+            .contact-methods {
+                gap: 20px;
+            }
+            
+            .contact-method {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header-top">
+        <button id="menu-button" class="menu-button">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="logo">
+            <h2><span class="big-letter">𝓐</span>beez</h2>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="./">Home</a></li>
+                <li><a href="./shop.html">Shop</a></li>
+                <li><a href="./contactUs.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 search-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            
+            <div class="cart-actions">
+                <a href="cart.html" id="cart-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="bag-icon">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Search Pop-up -->
+<div class="search-pop-up">
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search...">
+        <button class="search-close">&times;</button>
+    </div>
+    <ul class="suggested-products"></ul>
+    <div id="search-results" class="search-results"></div>
+</div>
+
+<!-- Main Content -->
+<main>
+    <div class="contact-container">
+        <h1>Get in Touch</h1>
+        <p>Have questions about our products? Want to place an order? We'd love to hear from you! Reach out to us through any of the following channels.</p>
+        
+        <div class="contact-methods">
+            <a href="tel:+2347049697710" class="contact-method">
+                <i class="fas fa-phone"></i>
+                <h3>Call</h3>
+                <p>+234 704 969 7710</p>
+            </a>
+            
+            <a href="https://wa.me/2347049697710" target="_blank" class="contact-method">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <p>+234 704 969 7710</p>
+            </a>
+            
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=olowookereolami@gmail.com" target="_blank" class="contact-method">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>olowookereolami@gmail.com</p>
+            </a>
+        </div>
+    </div>
+</main>
+
+
+
+<!-- Privacy Policy Modal -->
+<div id="privacy-modal" class="policy-modal">
+    <div class="policy-modal-content">
+        <button class="policy-close">&times;</button>
+        <h2>Privacy Policy</h2>
+        <div class="policy-text">
+            <p><strong>Last Updated:</strong> December 16, 2025</p>
+            
+            <h3>1. Information We Collect</h3>
+            <p>We collect information you provide directly to us when you browse our catalog, including your name, email address, and any other information you choose to provide.</p>
+            
+            <h3>2. How We Use Your Information</h3>
+            <p>We use the information we collect to provide, maintain, and improve our services, process your requests, and communicate with you about products and services.</p>
+            
+            <h3>3. Information Sharing</h3>
+            <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as required by law.</p>
+            
+            <h3>4. Data Security</h3>
+            <p>We implement appropriate security measures to protect your personal information from unauthorized access, alteration, or disclosure.</p>
+            
+            <h3>5. Cookies</h3>
+            <p>Our website may use cookies to enhance your browsing experience. You can choose to disable cookies through your browser settings.</p>
+            
+            <h3>6. Contact Us</h3>
+            <p>If you have any questions about this Privacy Policy, please contact us through our Contact Us page.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Terms of Use Modal -->
+<div id="terms-modal" class="policy-modal">
+    <div class="policy-modal-content">
+        <button class="policy-close">&times;</button>
+        <h2>Terms of Use</h2>
+        <div class="policy-text">
+            <p><strong>Last Updated:</strong> December 16, 2025</p>
+            
+            <h3>1. Acceptance of Terms</h3>
+            <p>By accessing and using this website, you accept and agree to be bound by the terms and provisions of this agreement.</p>
+            
+            <h3>2. Use License</h3>
+            <p>Permission is granted to temporarily view the materials on Abeez's website for personal, non-commercial use only.</p>
+            
+            <h3>3. Product Information</h3>
+            <p>We strive to provide accurate product descriptions and pricing. However, we do not warrant that product descriptions or other content is accurate, complete, or error-free.</p>
+            
+            <h3>4. Limitation of Liability</h3>
+            <p>Abeez shall not be liable for any damages arising from the use or inability to use the materials on our website.</p>
+            
+            <h3>5. Modifications</h3>
+            <p>We reserve the right to modify these terms at any time. Your continued use of the website following any changes constitutes acceptance of those changes.</p>
+            
+            <h3>6. Governing Law</h3>
+            <p>These terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law provisions.</p>
+        </div>
+    </div>
+</div>
+
+<script src="config/app-config.js"></script>
+<script src="data/products.js"></script>
+<script src="scripts/services/product-service.js"></script>
+<script src="scripts/services/cart-service.js"></script>
+<script src="scripts/utils/ui-helpers.js"></script>
+<script src="scripts/seo.js"></script>
+<script src="scripts/cartCount.js"></script>
+<script src="scripts/search.js"></script>
+<script src="scripts/policy-modals.js"></script>
+
+<script>
+// Initialize SEO for contact page
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof SEOHelper !== 'undefined') {
+        SEOHelper.initContactPage();
+    }
+    
+    // Setup mobile menu toggle
+    const menuButton = document.getElementById('menu-button');
+    if (menuButton) {
+        menuButton.addEventListener('click', UIHelpers.toggleMobileMenu);
+    }
+});
+</script>
+</body>
+</html>

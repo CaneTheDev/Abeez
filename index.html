@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abeez - Ventures</title>
+    <meta name="description" content="Discover premium bedspreads, pillowcases, and blankets at Abeez Ventures. Transform your bedroom into a sanctuary of comfort and style.">
+    <meta name="keywords" content="bedspreads, pillowcases, blankets, bedding, home decor, luxury bedding">
+    <meta name="author" content="Abeez Ventures">
+    <title>Abeez Ventures - The Ultimate Bed Spread Collection</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
     
@@ -12,59 +16,52 @@
     <link rel="stylesheet" href="styles/search.css"> <!-- Include search CSS -->
 </head>
 <body>
+<a href="#main-content" class="skip-to-main">Skip to main content</a>
 
 <!-- Header -->
-<header>
+<header role="banner">
     <div class="header-top">
-        <button id="menu-button" class="menu-button">
-            <i class="fas fa-bars"></i>
+        <button id="menu-button" class="menu-button" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
         <div class="logo">
             <h2><span class="big-letter">𝓐</span>beez</h2>
         </div>
-        <nav class="navbar">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
             <ul>
-                <li><a href="./">Home</a></li>
+                <li><a href="./" aria-current="page">Home</a></li>
                 <li><a href="./shop.html">Shop</a></li>
                 <li><a href="./contactUs.html">Contact Us</a></li>
-                
             </ul>
         </nav>
         <div class="user-actions">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 search-icon" role="button" tabindex="0" aria-label="Open search">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
             </svg>
-            <div class="user-acts">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 user-icon">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                  </svg>
-                  
-                  
-            </div>
             
             <div class="cart-actions">
-                <a href="cart.html" id="cart-button">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="bag-icon">
+                <a href="cart.html" id="cart-button" aria-label="View shopping cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="bag-icon" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                     </svg>
-                    <span class="cart-badge">0</span>
+                    <span class="cart-badge" aria-label="Items in cart">0</span>
                 </a>
             </div>
         </div>
-        
     </div>
 </header>
 
 <!-- Search Pop-up -->
-<div class="search-pop-up">
+<div class="search-pop-up" role="dialog" aria-label="Search products" aria-modal="true">
     <div class="search-container">
-        <input type="text" class="search-input" placeholder="Search...">
-        <button class="search-close">&times;</button>
+        <label for="search-input" class="sr-only">Search products</label>
+        <input type="text" id="search-input" class="search-input" placeholder="Search..." aria-label="Search products">
+        <button class="search-close" aria-label="Close search">&times;</button>
     </div>
-    <ul class="suggested-products">
+    <ul class="suggested-products" role="list">
         <!-- Navigation links will be dynamically inserted here -->
     </ul>
-    <div id="search-results" class="search-results"></div> <!-- Search results -->
+    <div id="search-results" class="search-results" role="region" aria-live="polite"></div>
 </div>
 
 <!-- Hero Section -->
@@ -86,73 +83,120 @@
 </section>
 
 <!-- Shop by Categories Section -->
-<section class="shop-by-category">
-    <h2>Shop by Categories</h2>
-    <div class="categories">
-        <div class="category" onclick="fetchProductsByCategory('Bedspread')">
-            <img src="images/home/bedspread-category.webp" alt="Bedspread" loading="lazy" decoding="async">
+<section class="shop-by-category" aria-labelledby="categories-heading">
+    <h2 id="categories-heading">Shop by Categories</h2>
+    <div class="categories" role="list">
+        <button class="category" onclick="fetchProductsByCategory('Bedspread')" role="listitem" aria-label="Browse Bedspread category">
+            <img src="images/home/bedspread-category.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
             <p>Bedspread</p>
-        </div>
-        <div class="category" onclick="fetchProductsByCategory('Pillowcase')">
-            <img src="images/home/pillowcase-category.webp" alt="Pillowcase" loading="lazy" decoding="async">
+        </button>
+        <button class="category" onclick="fetchProductsByCategory('Pillowcase')" role="listitem" aria-label="Browse Pillowcase category">
+            <img src="images/home/pillowcase-category.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
             <p>Pillowcase</p>
-        </div>
-        <div class="category" onclick="fetchProductsByCategory('Blanket')">
-            <img src="images/home/blanket-category.webp" alt="Blanket" loading="lazy" decoding="async">
+        </button>
+        <button class="category" onclick="fetchProductsByCategory('Blanket')" role="listitem" aria-label="Browse Blanket category">
+            <img src="images/home/blanket-category.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">
             <p>Blanket</p>
-        </div>
-        <div class="category" onclick="fetchProducts()">
-            <div class="show-all-icon">
+        </button>
+        <button class="category" onclick="fetchProducts()" role="listitem" aria-label="Show all products">
+            <div class="show-all-icon" aria-hidden="true">
                 <i class="fas fa-th-large"></i>
             </div>
             <p>Show All</p>
-        </div>
+        </button>
     </div>
 </section>
 
 
 <!-- Main Content -->
-<main>
-    <div id="product-list"></div>
-    <div id="product-details-modal" class="modal">
+<main id="main-content" role="main">
+    <div id="product-list" role="region" aria-label="Product catalog"></div>
+    <div id="product-details-modal" class="modal" role="dialog" aria-hidden="true">
         <div class="modal-content"></div>
-       
     </div>
-    <div id="notification-container"></div>
-
+    <div id="notification-container" aria-live="polite" aria-atomic="true"></div>
 </main>
 
+<!-- Privacy Policy Modal -->
+<div id="privacy-modal" class="policy-modal">
+    <div class="policy-modal-content">
+        <button class="policy-close">&times;</button>
+        <h2>Privacy Policy</h2>
+        <div class="policy-text">
+            <p><strong>Last Updated:</strong> December 16, 2025</p>
+            
+            <h3>1. Information We Collect</h3>
+            <p>We collect information you provide directly to us when you browse our catalog, including your name, email address, and any other information you choose to provide.</p>
+            
+            <h3>2. How We Use Your Information</h3>
+            <p>We use the information we collect to provide, maintain, and improve our services, process your requests, and communicate with you about products and services.</p>
+            
+            <h3>3. Information Sharing</h3>
+            <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as required by law.</p>
+            
+            <h3>4. Data Security</h3>
+            <p>We implement appropriate security measures to protect your personal information from unauthorized access, alteration, or disclosure.</p>
+            
+            <h3>5. Cookies</h3>
+            <p>Our website may use cookies to enhance your browsing experience. You can choose to disable cookies through your browser settings.</p>
+            
+            <h3>6. Contact Us</h3>
+            <p>If you have any questions about this Privacy Policy, please contact us through our Contact Us page.</p>
+        </div>
+    </div>
+</div>
 
-<footer>
+<!-- Terms of Use Modal -->
+<div id="terms-modal" class="policy-modal">
+    <div class="policy-modal-content">
+        <button class="policy-close">&times;</button>
+        <h2>Terms of Use</h2>
+        <div class="policy-text">
+            <p><strong>Last Updated:</strong> December 16, 2025</p>
+            
+            <h3>1. Acceptance of Terms</h3>
+            <p>By accessing and using this website, you accept and agree to be bound by the terms and provisions of this agreement.</p>
+            
+            <h3>2. Use License</h3>
+            <p>Permission is granted to temporarily view the materials on Abeez's website for personal, non-commercial use only.</p>
+            
+            <h3>3. Product Information</h3>
+            <p>We strive to provide accurate product descriptions and pricing. However, we do not warrant that product descriptions or other content is accurate, complete, or error-free.</p>
+            
+            <h3>4. Limitation of Liability</h3>
+            <p>Abeez shall not be liable for any damages arising from the use or inability to use the materials on our website.</p>
+            
+            <h3>5. Modifications</h3>
+            <p>We reserve the right to modify these terms at any time. Your continued use of the website following any changes constitutes acceptance of those changes.</p>
+            
+            <h3>6. Governing Law</h3>
+            <p>These terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law provisions.</p>
+        </div>
+    </div>
+</div>
+
+
+<footer role="contentinfo">
     <div class="footer-container">
         <div class="logo-footer">
             <h2><span class="big-letter">𝓐</span>beez</h2>
         </div>
         <div class="footer-right">
-            <ul class="footer-menu">
-                <li><a href="../">Home</a></li>
-                <li><a href="./shop.html">Shop</a></li>
-              
-                <li><a href="./contactUs.html">Contact Us</a></li>
-
-
-            </ul>
+            <nav aria-label="Footer navigation">
+                <ul class="footer-menu">
+                    <li><a href="../">Home</a></li>
+                    <li><a href="./shop.html">Shop</a></li>
+                    <li><a href="./contactUs.html">Contact Us</a></li>
+                </ul>
+            </nav>
         </div>
     </div>
     <div class="footer-bottom">
         <p>Copyright © 2025 Abeez. All rights reserved.</p>
         <ul class="footer-links">
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#" id="privacy-policy-link">Privacy Policy</a></li>
+            <li><a href="#" id="terms-of-use-link">Terms of Use</a></li>
         </ul>
-        <div class="social-icons">
-            <a href="https://www.instagram.com/thegreatmarque?igsh=aTVmZDk0aDZybjFn&utm_source=qr"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a> <!-- Added Twitter Icon -->
-            <a href="#"><i class="fab fa-tiktok"></i></a> <!-- Added TikTok Icon -->
-        </div>
-        
     </div>
 </footer>
 <!-- Configuration and Data -->
@@ -165,10 +209,12 @@
 
 <!-- Utilities -->
 <script src="scripts/utils/ui-helpers.js"></script>
+<script src="scripts/seo.js"></script>
 
 <!-- Page Scripts -->
 <script src="scripts/cartCount.js"></script>
 <script src="scripts/scripts.js"></script>
 <script src="scripts/search.js"></script>
+<script src="scripts/policy-modals.js"></script>
 </body>
 </html>

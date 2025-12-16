@@ -29,7 +29,7 @@ class CartService {
         name: product.name,
         size: product.size,
         price: product.price,
-        imageUrl: productService.getProductThumbnailUrl(product.mainImageUrl),
+        imageUrl: productService.getProductImageUrl(product.mainImageUrl, true),
         quantity: quantity
       };
       cartItems.push(cartItem);
@@ -89,41 +89,51 @@ class CartService {
     }
   }
 
-  // Generate WhatsApp order message
+  // Generate WhatsApp quote request message
   generateWhatsAppMessage() {
     const cartItems = this.getCartItems();
-    const total = this.getCartTotal();
 
     if (cartItems.length === 0) {
       return null;
     }
 
-    const orderDetails = cartItems.map(item => {
-      const itemSubtotal = item.price * item.quantity;
-      return `${item.name}\t(Size: ${item.size || "N/A"})\t${item.quantity}\t${productService.formatPrice(item.price)}\t${productService.formatPrice(itemSubtotal)}`;
-    }).join('\n');
+    let message = `Hello! I would like to request a quote for the following items:\n\n`;
+    message += `*QUOTE REQUEST*\n`;
+    message += `━━━━━━━━━━━━━━━━━━━━\n\n`;
 
-    const message = `Order Details:\n\nProduct\tSize\tQuantity\tPrice\tSubtotal\n${orderDetails}\n\nTotal:\t${productService.formatPrice(total)}`;
+    cartItems.forEach((item, index) => {
+      message += `${index + 1}. *${item.name}*\n`;
+      message += `   Size: ${item.size || "N/A"}\n`;
+      message += `   Quantity: ${item.quantity}\n\n`;
+    });
+
+    message += `━━━━━━━━━━━━━━━━━━━━\n`;
+    message += `Total Items: ${cartItems.length}\n`;
+    message += `Total Quantity: ${this.getCartCount()}\n\n`;
+    message += `Please provide pricing and availability for these items. Thank you!`;
     
     return message;
   }
 
-  // Send order to WhatsApp
+  // Send quote request to WhatsApp
   sendToWhatsApp() {
     const message = this.generateWhatsAppMessage();
     
     if (!message) {
-      alert('Your cart is empty.');
+      alert('Your selection is empty.');
       return false;
     }
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${APP_CONFIG.whatsapp.phoneNumber}?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/2347049697710?text=${encodedMessage}`;
     
-    window.location.href = whatsappUrl;
+    window.open(whatsappUrl, '_blank');
     
     // Clear cart after sending
-    this.clearCart();
+    setTimeout(() => {
+      this.clearCart();
+      window.location.reload();
+    }, 1000);
     
     return true;
   }

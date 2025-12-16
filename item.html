@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Item Details - The Great Clothing Store</title>
+    <meta name="description" content="View product details and add to your selection.">
+    <title>Product Details - Abeez Ventures</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/styles.css">
@@ -68,6 +70,16 @@
 <!-- Main Content -->
 <main>
     <div id="notification-container"></div> <!-- Container for notifications -->
+    
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+        <a href="./">Home</a>
+        <span class="separator">/</span>
+        <a href="./shop.html">Shop</a>
+        <span class="separator">/</span>
+        <span class="current" id="breadcrumb-product">Product</span>
+    </nav>
+    
     <div class="product-container">
         <!-- Product Image Gallery -->
         <div class="product-image-gallery">
@@ -79,7 +91,6 @@
         <div class="product-details">
             <h1 id="product-name">Product Name</h1>
             <p id="product-availability">Availability:</p>
-            <h2 id="product-price">₦0.00</h2>
 
             <div class="quantity-selector">
                 <button type="button" id="decrease-quantity" aria-label="Decrease quantity">-</button>
@@ -87,7 +98,13 @@
                 <button type="button" id="increase-quantity" aria-label="Increase quantity">+</button>
             </div>
 
-            <button class="add-to-cart" id="add-to-cart">Add to Cart</button>
+            <button class="add-to-cart" id="add-to-cart">Add to Selection</button>
+            
+            <button class="share-link-btn" id="share-link-btn">
+                <i class="fas fa-share-alt"></i> Share Product
+            </button>
+            
+            <p style="font-size: 0.9rem; color: #666; margin-top: 1rem; text-align: center;">Request a quote via WhatsApp after selecting items</p>
         </div>
     </div>
 </main>
@@ -106,6 +123,8 @@
             </div>
         </div>
     </main>
+
+    
     <!-- Configuration and Data -->
     <script src="config/app-config.js"></script>
     <script src="data/products.js"></script>
@@ -116,10 +135,70 @@
 
     <!-- Utilities -->
     <script src="scripts/utils/ui-helpers.js"></script>
+    <script src="scripts/seo.js"></script>
+
+    <!-- Privacy Policy Modal -->
+<div id="privacy-modal" class="policy-modal">
+    <div class="policy-modal-content">
+        <button class="policy-close">&times;</button>
+        <h2>Privacy Policy</h2>
+        <div class="policy-text">
+            <p><strong>Last Updated:</strong> December 16, 2025</p>
+            
+            <h3>1. Information We Collect</h3>
+            <p>We collect information you provide directly to us when you browse our catalog, including your name, email address, and any other information you choose to provide.</p>
+            
+            <h3>2. How We Use Your Information</h3>
+            <p>We use the information we collect to provide, maintain, and improve our services, process your requests, and communicate with you about products and services.</p>
+            
+            <h3>3. Information Sharing</h3>
+            <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as required by law.</p>
+            
+            <h3>4. Data Security</h3>
+            <p>We implement appropriate security measures to protect your personal information from unauthorized access, alteration, or disclosure.</p>
+            
+            <h3>5. Cookies</h3>
+            <p>Our website may use cookies to enhance your browsing experience. You can choose to disable cookies through your browser settings.</p>
+            
+            <h3>6. Contact Us</h3>
+            <p>If you have any questions about this Privacy Policy, please contact us through our Contact Us page.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Terms of Use Modal -->
+<div id="terms-modal" class="policy-modal">
+    <div class="policy-modal-content">
+        <button class="policy-close">&times;</button>
+        <h2>Terms of Use</h2>
+        <div class="policy-text">
+            <p><strong>Last Updated:</strong> December 16, 2025</p>
+            
+            <h3>1. Acceptance of Terms</h3>
+            <p>By accessing and using this website, you accept and agree to be bound by the terms and provisions of this agreement.</p>
+            
+            <h3>2. Use License</h3>
+            <p>Permission is granted to temporarily view the materials on Abeez's website for personal, non-commercial use only.</p>
+            
+            <h3>3. Product Information</h3>
+            <p>We strive to provide accurate product descriptions and pricing. However, we do not warrant that product descriptions or other content is accurate, complete, or error-free.</p>
+            
+            <h3>4. Limitation of Liability</h3>
+            <p>Abeez shall not be liable for any damages arising from the use or inability to use the materials on our website.</p>
+            
+            <h3>5. Modifications</h3>
+            <p>We reserve the right to modify these terms at any time. Your continued use of the website following any changes constitutes acceptance of those changes.</p>
+            
+            <h3>6. Governing Law</h3>
+            <p>These terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law provisions.</p>
+        </div>
+    </div>
+</div>
 
     <!-- Page Scripts -->
     <script src="scripts/cartCount.js"></script>
     <script src="scripts/item.js"></script>
     <script src="scripts/search.js"></script>
+    <script src="scripts/policy-modals.js"></script>
 </body>
 </html>

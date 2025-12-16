@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /404.html
+
+# Sitemap
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1
