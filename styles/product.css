@@ -1,0 +1,100 @@
+/* Product styles */
+#product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-around;
+    padding: 1rem;
+}
+
+.product-item {
+    background-color: #fff; 
+
+    border-radius: 8px; 
+
+    overflow: hidden; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    cursor: pointer; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 180px; 
+    height: 300px; 
+    margin: 10px;
+}
+
+.product-item:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); 
+}
+
+.product-item-image img {
+    width: 100%; 
+    height: 150px; 
+    object-fit: contain; 
+}
+
+.product-item-info {
+    padding: 10px; 
+    text-align: center; 
+    overflow: hidden; 
+}
+
+.product-item-info h2 {
+    font-size: 16px; /* Slightly larger for readability */
+    color: #1a1a1a; /* Darker black for contrast */
+    font-weight: 500; /* Semi-bold for emphasis */
+    margin: 0 0 8px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+
+
+.product-item-price {
+    font-size: 15px; /* Matches the size in the image */
+    color: #4e4e4e; /* Neutral gray for balance */
+    font-weight: 500; /* Medium weight for clarity */
+    margin-bottom: 12px;
+}
+
+.add-item-to-cart-button {
+    background-color: #000; /* Solid black for a sleek look */
+    color: #fff; /* White text for high contrast */
+    padding: 10px 16px; /* Slightly larger for usability */
+    text-align: center;
+    border-radius: 6px; /* Rounded corners for modern design */
+    text-transform: none; /* Remove uppercase for clean appearance */
+    font-size: 14px; /* Better readability */
+    
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-item-to-cart-button:hover {
+    background-color: #333; /* Dark gray for hover effect */
+}
+/* Existing product.css styles */
+
+
+
+.out-of-stock-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #d9534f; /* Red */
+    color: white;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    z-index: 1;
+    display: none; /* Hide by default */
+}
+
+.product-item:hover .out-of-stock-badge {
+    display: block; /* Show on hover */
+}

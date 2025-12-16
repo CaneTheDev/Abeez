@@ -1,0 +1,483 @@
+/* General styles */
+* {
+    font-family: 'Rubik', sans-serif;
+}
+
+/* Body styles */
+body {
+    font-family: 'Rubik', sans-serif;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    overflow-y: auto;
+    width: 100%;
+}
+/* Custom Scrollbar for All Scrollable Elements */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #000000;;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #034a80;;
+}
+@media (max-width: 480px) {
+    ::-webkit-scrollbar {
+        width: 1px;
+    }
+}
+
+/* Header styles */
+header {
+    padding: 10px 20px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    transition: padding 0.3s ease;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Menu button (burger menu) */
+.menu-button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.menu-button .fa-bars {
+    font-size: 24px;
+    color: #000000;
+}
+
+/* Logo styles */
+.logo h2 {
+    font-size: 24px;
+    color: #000000;
+    margin: 0;
+}
+
+.logo .big-letter {
+    font-size: 35px;
+}
+
+/* Navbar styles */
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 5px 10px;
+}
+
+.navbar ul li a:hover {
+    color: #000000;
+}
+
+/* User actions container */
+.user-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px; /* Spacing between icons */
+    position: relative;
+}
+
+/* Shared icon styles */
+.search-icon,
+.user-icon,
+.bag-icon {
+    width: 24px; /* Set width for all icons */
+    height: 24px; /* Set height for all icons */
+    stroke: #000000; /* Default stroke color */
+    cursor: pointer; /* Pointer cursor for interactivity */
+    display: inline-block; /* Ensure proper inline rendering */
+    transition: all 0.2s ease-in-out; /* Smooth transition for hover effects */
+}
+
+/* Hover effects for all icons */
+.search-icon:hover,
+.user-icon:hover,
+.bag-icon:hover {
+    stroke: #555555; /* Darker stroke color on hover */
+    transform: scale(1.1); /* Slight enlargement on hover */
+    transition: all 0.2s ease-in-out; /* Smooth hover effect */
+}
+
+/* Cart actions container */
+.cart-actions {
+    position: relative;
+}
+
+/* Cart badge styling */
+.cart-badge {
+    color: #000000; /* Black text color */
+    font-size: 14px;
+    position: absolute;
+    bottom: 4px; /* Adjusted alignment */
+    right: -15px; /* Offset for proper positioning */
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Alignment for user actions container */
+.user-acts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+
+/* Hero Section Styles */
+.hero {
+    position: relative;
+    height: 100vh; /* Full screen height */
+    width: -webkit-fill-available;
+    background-image: url('../images/home/hero.webp'); /* Hero background image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center; /* Center content vertically */
+    justify-content: space-between; /* Text on left and right as in image */
+    padding: 40px; /* Padding for proper spacing */
+    color: #fff; /* White text for visibility */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Subtle dark overlay */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.hero-text {
+    max-width: 500px; /* Restrict text width */
+    margin-left: 40px;
+}
+
+.hero-text h1 {
+    font-size: 3rem; /* Bold, prominent heading */
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.hero-text p {
+    font-size: 1.5rem; /* Slightly larger paragraph */
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.shop-now-btn {
+    background-color: #000; /* Black button background */
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 15px 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-radius: 0; /* Sleek, no radius */
+    transition: all 0.3s ease;
+}
+
+.shop-now-btn:hover {
+    background-color: #fff;
+    color: #000;
+    border-color: #000;
+}
+
+.hero-details {
+    text-align: right;
+    margin-right: 40px;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.hero-details p:nth-child(1) {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hero-details p {
+    opacity: 0.8; /* Subtle, less prominent text */
+    font-style: italic;
+}
+
+
+.shop-now-btn {
+    display: inline-block;
+    background-color: #000; /* Solid black background */
+    color: #fff; /* White text for contrast */
+    border: 2px solid #000; /* Match the border with the background */
+    padding: 12px 24px; /* Balanced padding */
+    font-size: 1rem; /* Moderate font size */
+    font-weight: bold; /* Text stands out */
+    text-transform: uppercase; /* All caps */
+    border-radius: 8px; /* Modern rounded corners */
+    letter-spacing: 2px; /* Spaced-out letters */
+    cursor: pointer; /* Pointer cursor */
+    transition: all 0.3s ease; /* Smooth hover effect */
+}
+
+.shop-now-btn:hover {
+    background-color: #2f2f2f; /* Slightly lighter black */
+    color: #fff; /* Keep text white */
+    border-color: #2f2f2f; /* Match border with the lighter background */
+    transform: scale(1.05); /* Slightly larger on hover */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); /* Subtle shadow for hover */
+}
+
+
+
+/* Shop by Categories Section */
+.shop-by-category {
+    padding: 60px 20px;
+   
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.shop-by-category h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.categories {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px;
+    cursor: pointer;
+}
+
+.category img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Circular image */
+    object-fit: cover; /* Ensures images fit nicely */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    transition: transform 0.3s ease;
+}
+
+.category:hover img {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+.category p {
+    font-size: 16px;
+    color: #333;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.show-all-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    height: 120px;
+    background-color: #ffffff; /* Black background for the icon */
+    color: #000000; /* White icon color */
+    border-radius: 50%; /* Circular icon container */
+    font-size: 32px; /* Icon size */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.show-all-icon:hover {
+    background-color: #555; /* Slightly lighter black on hover */
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* General Footer Styles */
+footer {
+    background-color: #000000;
+    color: #ccc;
+    padding: 20px 0;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    
+
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    flex-wrap: wrap;
+}
+
+/* Left Section: Logo and Tagline */
+.footer-left {
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    align-items: flex-start; /* Align text to the left */
+    margin-bottom: 20px; /* Space out the section */
+}
+
+.logo {
+    font-size: 24px; /* Increase font size for better visibility */
+    font-weight: bold;
+    color: white;
+}
+
+.tagline {
+    font-size: 14px;
+    color: #999;
+    margin-top: 5px; /* Adds spacing below the logo */
+}
+
+/* Right Section: Menu */
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.footer-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-menu li {
+    margin-bottom: 10px;
+}
+
+.footer-menu li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-menu li a:hover {
+    color: #fff;
+}
+
+/* Bottom Section: Copyright, Links, Social Icons */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  
+    padding: 10px 40px;
+    margin-top: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links li a:hover {
+    color: #fff;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #ccc;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #fff;
+}
+#notification-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    z-index: 1000;
+    text-align: center;
+}
+
+.notification {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    transition: opacity 0.5s ease-out, top 0.5s ease-out;
+}
+
+.notification.fade-out {
+    opacity: 0;
+}

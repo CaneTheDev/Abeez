@@ -1,0 +1,200 @@
+
+/* Container to hold both gallery and details */
+.product-container {
+    display: flex;
+    width: 90%;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Container for the product image and thumbnail gallery */
+.product-image-gallery {
+    display: flex; /* Align thumbnails and main image side by side */
+    flex-direction: row; /* Horizontal alignment */
+    align-items: flex-start; /* Align to the top */
+    margin-right: 20px;
+}
+
+/* Main image settings */
+.main-image {
+    width: 400px;
+    height: 400px;
+    margin-left: 20px;
+    display: block;
+    object-fit: contain;
+    border: 1px solid #ffffff00;
+    border-radius: 20px;
+}
+
+/* Thumbnail gallery settings */
+.thumbnail-gallery {
+    display: flex;
+    flex-direction: column; /* Stack thumbnails vertically */
+    gap: 10px;
+    width: 110px;
+    max-height: 400px; /* Set a maximum height for the gallery */
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding-right: 5px; /* Space for scrollbar */
+}
+
+/* Thumbnail settings */
+.thumbnail {
+    width: 80px; /* Adjust width for thumbnails */
+    height: 80px; /* Adjust height for thumbnails */
+    border: 1px solid #012a4a00;
+    cursor: pointer;
+    object-fit: contain;
+    padding: 10px;
+    border-radius: 25px;
+}
+
+/* Hover effect for thumbnails */
+.thumbnail:hover {
+    border-color: #ff6600; /* Optional: Highlight on hover */
+}
+
+.product-details {
+    flex: 2;
+    padding: 20px;
+    max-width: 46%;
+}
+
+.product-details h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #000000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#product-model,
+#product-availability {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#product-price {
+    color: #525252;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#product-description {
+    margin-bottom: 20px;
+    color: #555;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 20px;
+}
+
+.quantity-selector button {
+    background-color: #fff;
+    border: none;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-selector button:active {
+    background-color: #f0f0f0;
+}
+
+.quantity-selector input[type="number"] {
+    width: 50px;
+    text-align: center;
+    border: none;
+    font-size: 18px;
+    outline: none;
+}
+
+.add-to-cart {
+    background-color: #000000;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: #5e5f61;
+}
+
+.tabs {
+    width: 90%;
+    margin: 10px auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 15px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    border-bottom: 2px solid #014f86;
+    font-weight: bold;
+    color: #012a4a;
+}
+
+.tab-content {
+    padding: 20px;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.tab-content {
+    padding: 10px;
+    width: 90vw;
+}
+
+.Product-D {
+    color: #888;
+}
+
+.Product-p {
+    color: #000000;
+}
+
+#error-message {
+    color: red;
+    text-align: center;
+    margin-top: 20px;
+}
